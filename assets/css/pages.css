@@ -91,7 +91,9 @@
 
 .hero-content {
   align-self: center;
-  padding-bottom: 60px;
+  /* Offsets the portrait running slightly past the fold, so the copy sits
+     in the middle of the visible screen */
+  padding-bottom: 48px;
   max-width: 650px;
 }
 
@@ -173,21 +175,23 @@
 .hero-image-container {
   position: relative;
   display: flex;
-  /* Keep the portrait close to the copy; any leftover width goes to the right */
-  justify-content: flex-start;
+  /* Centre the portrait in its column so the copy and photo balance */
+  justify-content: center;
   align-items: flex-end;
 }
 
 .premium-frame {
   position: relative;
-  /* Bleed past the column, but never taller than the space under the header
-     (0.783 is the portrait's width/height ratio) so the head is never cut off. */
-  width: min(130%, calc((100vh - var(--header-height) - 12px) * 0.783));
-  width: min(130%, calc((100svh - var(--header-height) - 12px) * 0.783));
+  /* Sized from the screen height (0.783 is the portrait's width/height ratio):
+     the head sits just under the header and the shoulders run a little past
+     the fold. Capped by the column width on very tall screens. */
+  width: min(115%, calc((100vh - var(--header-height) + 48px) * 0.783));
+  width: min(115%, calc((100svh - var(--header-height) + 48px) * 0.783));
   max-width: 900px;
-  margin-left: -4%;
-  margin-right: -20%;
-  margin-top: -15%;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: -24px;
+  flex-shrink: 0;
   height: auto;
   z-index: 2;
 }
