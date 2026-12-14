@@ -34,6 +34,22 @@
   <!-- CSS -->
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/hero-build.css">
+
+  <!-- Hero "crew build" intro: arm before first paint so the hero doesn't flash.
+       Skipped for reduced motion and after the first play in a session (add ?build to replay). -->
+  <script>
+    (function () {
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (sessionStorage.getItem('hb-played') && !/[?&]build\b/.test(location.search)) return;
+        var d = document.documentElement;
+        d.classList.add('hb-armed');
+        // Safety net: never leave the hero hidden if the build script fails to run.
+        setTimeout(function () { if (!d.classList.contains('hb-running')) d.classList.remove('hb-armed'); }, 2500);
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
@@ -80,23 +96,23 @@
 
       <div class="container hero-grid relative">
         <div class="hero-content reveal">
-          <h1>Built Brands.<br>Scaled Campaigns.<br><span>Developed Websites.</span></h1>
-          <p class="hero-subtitle">
+          <h1><span class="hb-line" data-build="Headline" data-build-tag="H1">Built Brands.</span><br><span class="hb-line" data-build="Headline" data-build-tag="H1">Scaled Campaigns.</span><br><span class="hb-line" data-build="Headline" data-build-tag="H1">Developed Websites.</span></h1>
+          <p class="hero-subtitle" data-build="Copy" data-build-tag="Text">
             Digital Marketing Specialist & Web Developer with 8+ years of experience helping businesses grow through
             social media marketing, paid advertising, content strategy, and conversion-focused websites.
           </p>
           <div class="hero-actions">
-            <a href="/portfolio/" class="btn btn-primary btn-shimmer">
+            <a href="/portfolio/" class="btn btn-primary btn-shimmer" data-build="CTA" data-build-tag="Button">
               <span class="btn-text">View My Work</span>
               <div class="shimmer-effect"></div>
             </a>
-            <a href="/assets/EzraJohn_Gubatanga-Resume.pdf" download class="btn btn-secondary btn-glass">
+            <a href="/assets/EzraJohn_Gubatanga-Resume.pdf" download class="btn btn-secondary btn-glass" data-build="CTA" data-build-tag="Button">
               Save Resume
             </a>
           </div>
         </div>
         <div class="hero-image-container">
-          <div class="hero-image-wrapper premium-frame">
+          <div class="hero-image-wrapper premium-frame" data-build="Portrait" data-build-tag="Image">
             <img src="/assets/images/me.webp" alt="Ezra John Gubatanga - Digital Marketing Specialist & Web Developer"
               loading="eager">
           </div>
@@ -418,6 +434,7 @@
 
   <!-- Global scripts -->
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/hero-build.js" defer></script>
 </body>
 
 </html>
