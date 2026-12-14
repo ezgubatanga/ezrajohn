@@ -113,8 +113,17 @@
         </div>
         <div class="hero-image-container">
           <div class="hero-image-wrapper premium-frame" data-build="Portrait" data-build-tag="Image">
-            <img src="/assets/images/me.webp" alt="Ezra John Gubatanga - Digital Marketing Specialist & Web Developer"
-              loading="eager">
+            <picture>
+              <source type="image/avif"
+                srcset="/assets/images/ezra-hero-480.avif 480w, /assets/images/ezra-hero-720.avif 720w, /assets/images/ezra-hero-876.avif 876w"
+                sizes="(max-width: 992px) min(90vw, 450px), min(52vw, 640px)">
+              <img src="/assets/images/ezra-hero-720.webp"
+                srcset="/assets/images/ezra-hero-480.webp 480w, /assets/images/ezra-hero-720.webp 720w, /assets/images/ezra-hero-876.webp 876w"
+                sizes="(max-width: 992px) min(90vw, 450px), min(52vw, 640px)"
+                width="876" height="1119"
+                alt="Ezra John Gubatanga - Digital Marketing Specialist & Web Developer"
+                loading="eager" fetchpriority="high">
+            </picture>
           </div>
         </div>
       </div>
