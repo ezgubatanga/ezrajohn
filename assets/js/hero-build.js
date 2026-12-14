@@ -3,8 +3,8 @@
  *
  * A small crew of labelled cursors flies in and assembles the hero: layout guides
  * draw in, each element gets a bounding box with its dimensions, and a progress
- * pill counts layers as they land. Plays once per browser session (add ?build to
- * the URL to replay) and never for prefers-reduced-motion.
+ * pill counts layers as they land. Plays on every visit to the home page (the
+ * pill skips it) and never for prefers-reduced-motion.
  *
  * Performance: cursor paths are precomputed and run on the compositor via the
  * Web Animations API (transform/opacity only). The only per-frame JS is the
@@ -48,8 +48,6 @@
   var timers = [];
   var rafId = 0;
   var finished = false;
-
-  try { sessionStorage.setItem("hb-played", "1"); } catch (e) {}
 
   // Only worth playing if the hero is actually on screen.
   if (section.getBoundingClientRect().bottom < 80 || window.scrollY > window.innerHeight * 0.5) {
