@@ -1177,7 +1177,7 @@
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 80px;
-  align-items: start;
+  align-items: center;
 }
 
 .contact-info h1,
@@ -1197,6 +1197,11 @@
   flex-direction: column;
   gap: 24px;
   margin-bottom: 40px;
+}
+
+/* Keep the centred left column visually balanced against the form */
+.contact-info > :last-child {
+  margin-bottom: 0;
 }
 
 .contact-detail-item {
