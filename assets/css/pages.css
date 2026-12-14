@@ -179,8 +179,10 @@
 
 .premium-frame {
   position: relative;
-  width: 130%;
-  /* Bleed more */
+  /* Bleed past the column, but never taller than the space under the header
+     (0.783 is the portrait's width/height ratio) so the head is never cut off. */
+  width: min(130%, calc((100vh - var(--header-height) - 40px) * 0.783));
+  width: min(130%, calc((100svh - var(--header-height) - 40px) * 0.783));
   max-width: 900px;
   margin-right: -20%;
   margin-top: -15%;
