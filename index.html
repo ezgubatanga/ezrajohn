@@ -37,12 +37,11 @@
   <link rel="stylesheet" href="/assets/css/hero-build.css">
 
   <!-- Hero "crew build" intro: arm before first paint so the hero doesn't flash.
-       Skipped for reduced motion and after the first play in a session (add ?build to replay). -->
+       Plays on every visit to the home page; skipped for reduced motion. -->
   <script>
     (function () {
       try {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if (sessionStorage.getItem('hb-played') && !/[?&]build\b/.test(location.search)) return;
         var d = document.documentElement;
         d.classList.add('hb-armed');
         // Safety net: never leave the hero hidden if the build script fails to run.
