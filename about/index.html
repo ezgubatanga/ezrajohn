@@ -47,7 +47,18 @@
     <section class="section" style="padding-top: calc(var(--header-height) + 60px); padding-bottom: 40px;">
       <div class="container about-grid">
         <div class="about-text reveal">
-          <h1 style="font-size: 3rem; margin-bottom: 16px;">About Ezra John Gubatanga</h1>
+          <div class="about-heading">
+            <picture class="about-avatar">
+              <source type="image/avif"
+                srcset="/assets/images/ezra-avatar-240.avif 240w, /assets/images/ezra-avatar-480.avif 480w"
+                sizes="(max-width: 768px) 88px, 128px">
+              <img src="/assets/images/ezra-avatar-240.webp"
+                srcset="/assets/images/ezra-avatar-240.webp 240w, /assets/images/ezra-avatar-480.webp 480w"
+                sizes="(max-width: 768px) 88px, 128px" width="240" height="240"
+                alt="Portrait of Ezra John Gubatanga" loading="eager" decoding="async">
+            </picture>
+            <h1 style="font-size: 3rem; margin-bottom: 0;">About Ezra John Gubatanga</h1>
+          </div>
           <p style="font-size: 1.1rem; max-width: 600px; margin-bottom: 40px;">A look into my journey of building
             brands, scaling paid traffic
             campaigns, and developing modern digital products.</p>
