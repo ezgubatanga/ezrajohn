@@ -975,9 +975,9 @@
   height: 128px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: var(--bg-secondary);
+  background-color: #ffffff;
   border: 3px solid var(--accent-indigo);
-  box-shadow: 0 0 0 6px var(--bg-primary), 0 10px 30px rgba(24, 30, 116, 0.15);
+  box-shadow: 0 0 0 6px #ffffff, 0 10px 30px rgba(24, 30, 116, 0.15);
 }
 
 .about-avatar img {
