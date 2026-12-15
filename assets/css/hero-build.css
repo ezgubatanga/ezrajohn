@@ -76,6 +76,7 @@ html.hb-running .hero-section .hb-line {
   animation: hb-caret-blink 1s steps(1) infinite;
 }
 
+.hb-caret.ts-wait,
 .hb-caret.gone {
   display: none;
 }
@@ -360,4 +361,9 @@ html.hb-running .hero-section .hb-line {
 .hb-pill.hb-out {
   animation: none;
   transform: translate(-50%, 0);
+}
+
+/* Scroll-triggered title typing: the cursor glides from letter to letter */
+.ts-cursor {
+  z-index: 1;
 }
