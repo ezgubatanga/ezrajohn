@@ -31,7 +31,6 @@ html.hb-running .hero-section [data-build]:not(.hb-built) {
   opacity: 0;
 }
 
-html.hb-running .hero-section .hb-line:not(.hb-built),
 html.hb-running .hero-section .hero-subtitle:not(.hb-built) {
   clip-path: inset(0 100% 0 0);
 }
@@ -47,6 +46,42 @@ html.hb-running .hero-section .premium-frame:not(.hb-built) {
 html.hb-running .hero-section [data-build].hb-built {
   opacity: 1;
   clip-path: inset(-10% -10% -10% -10%);
+}
+
+/* --- Typewriter headline: the line shows at once, its letters appear one by one --- */
+html.hb-running .hero-section .hb-line {
+  transition: none;
+  clip-path: none;
+}
+
+.hb-ch {
+  visibility: hidden;
+}
+
+.hb-ch.on {
+  visibility: visible;
+}
+
+.hb-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.9em;
+  margin: 0 -0.035em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.hb-caret.blink {
+  animation: hb-caret-blink 1s steps(1) infinite;
+}
+
+.hb-caret.gone {
+  display: none;
+}
+
+@keyframes hb-caret-blink {
+  50% { opacity: 0; }
 }
 
 /* --- Overlay --- */
