@@ -1,8 +1,8 @@
 /**
  * Hero "crew build" intro.
  *
- * A small crew of labelled cursors flies in and assembles the hero: layout guides
- * draw in, each element gets a bounding box with its dimensions, and a progress
+ * A small crew of labelled cursors flies in and assembles the hero: the headline
+ * is typed out letter by letter with a caret, layout guides draw in, each element gets a bounding box with its dimensions, and a progress
  * pill counts layers as they land. Plays on every visit to the home page (the
  * pill skips it) and never for prefers-reduced-motion.
  *
@@ -48,6 +48,11 @@
   var timers = [];
   var rafId = 0;
   var finished = false;
+  var typed = [];
+
+  var TYPE_START = 420; // first letter of the headline
+  var TYPE_MS = 42; // per letter
+  var LINE_PAUSE = 160; // between headline lines
 
   // Only worth playing if the hero is actually on screen.
   if (section.getBoundingClientRect().bottom < 80 || window.scrollY > window.innerHeight * 0.5) {
@@ -87,18 +92,26 @@
     var tasks = [];
     var textIndex = 0;
     var buttonIndex = 0;
+    var typeAt = TYPE_START;
     targets.forEach(function (el) {
       var tag = el.getAttribute("data-build-tag") || "Layer";
       var kind = tag === "Image" ? "image" : tag === "Button" ? "button" : "text";
+      if (kind === "text" && el.classList.contains("hb-line")) kind = "type";
       var t;
-      if (kind === "image") {
+      if (kind === "type") {
+        // Headline lines are typed one after another, letter by letter.
+        var chars = (el.textContent || "").length;
+        t = { start: typeAt - 240, reveal: typeAt, wipe: chars * TYPE_MS, crew: 1 };
+        typeAt = t.reveal + t.wipe + LINE_PAUSE;
+      } else if (kind === "image") {
         t = { start: 380, reveal: 1450, wipe: 1000, crew: mobile ? 2 : 4 };
       } else if (kind === "button") {
         t = { start: 1450 + buttonIndex * 170, reveal: 0, wipe: 450, crew: 1 };
         t.reveal = t.start + 260;
         buttonIndex++;
       } else {
-        t = { start: 260 + textIndex * 300, reveal: 0, wipe: 700, crew: 2 };
+        // Body copy wipes in while the last headline line is being typed.
+        t = { start: Math.max(260 + textIndex * 300, typeAt - 900), reveal: 0, wipe: 700, crew: 2 };
         t.reveal = t.start + 240;
         textIndex++;
       }
@@ -108,6 +121,7 @@
       t.rect = rectOf(el);
       t.end = t.reveal + t.wipe;
       t.layers = kind === "image" ? 64 : kind === "button" ? 14 : Math.max(8, (el.textContent || "").trim().length);
+      if (kind === "type") prepareTyping(t);
       tasks.push(t);
     });
     tasks.sort(function (a, b) { return a.start - b.start; });
@@ -144,10 +158,13 @@
       if (photo) guides.push(["v", photo.rect.x + photo.rect.w / 2, 120]);
     }
     tasks.forEach(function (t, i) {
-      if (t.kind === "text" && i < 4) guides.push(["h" + (i ? "" : " dashed"), t.rect.y + t.rect.h - 0.5, 80 + i * 90]);
+      if ((t.kind === "text" || t.kind === "type") && i < 4) guides.push(["h" + (i ? "" : " dashed"), t.rect.y + t.rect.h - 0.5, 80 + i * 90]);
     });
     var btn = tasks.filter(function (t) { return t.kind === "button"; })[0];
     if (btn) guides.push(["h dashed", btn.rect.y - 0.5, 380]);
+
+    var typed = tasks.filter(function (t) { return t.kind === "type"; });
+    if (typed.length) typed[typed.length - 1].last = true;
 
     guides.forEach(function (g) {
       var d = document.createElement("div");
@@ -169,7 +186,13 @@
       t.box = box;
 
       later(t.start, function () { box.classList.add("on"); });
-      later(t.reveal, function () {
+      if (t.kind === "type") {
+        later(t.reveal, function () { t.el.classList.add("hb-built"); });
+        t.chars.forEach(function (ch, n) {
+          later(t.reveal + n * TYPE_MS + jitter(n), function () { typeChar(t, n); });
+        });
+        later(t.end, function () { t.caret.classList.add(t.last ? "blink" : "gone"); });
+      } else later(t.reveal, function () {
         if (t.kind === "image") t.el.style.transitionDuration = "0.4s, 0.6s, " + t.wipe + "ms";
         t.el.classList.add("hb-built");
       });
@@ -202,7 +225,7 @@
         var r = job.rect;
         var arrive = Math.max(job.start + rand(-60, 90), frames[frames.length - 1].t + 260);
         var pts;
-        if (job.kind === "text") {
+        if (job.kind === "text" || job.kind === "type") {
           // Sweep along the line with the wipe, like someone setting the type.
           var row = rand(0.3, 0.75);
           pts = [
@@ -300,6 +323,42 @@
     window.addEventListener("resize", onResize);
   }
 
+  // ---- Typewriter headline ----
+  // Each headline line is split into per-letter spans (hidden but still taking up
+  // space, so nothing reflows) with a caret that walks along as letters appear.
+  // The original text is put back when the build ends.
+  function prepareTyping(t) {
+    var el = t.el;
+    var text = el.textContent;
+    typed.push([el, el.innerHTML]);
+    el.setAttribute("aria-label", text);
+    el.textContent = "";
+    t.chars = [];
+    for (var i = 0; i < text.length; i++) {
+      var s = document.createElement("span");
+      s.className = "hb-ch";
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = text.charAt(i);
+      el.appendChild(s);
+      t.chars.push(s);
+    }
+    t.caret = document.createElement("span");
+    t.caret.className = "hb-caret";
+    t.caret.setAttribute("aria-hidden", "true");
+    el.insertBefore(t.caret, el.firstChild);
+  }
+
+  function typeChar(t, n) {
+    var ch = t.chars[n];
+    ch.classList.add("on");
+    ch.parentNode.insertBefore(t.caret, ch.nextSibling);
+  }
+
+  // A little unevenness so it reads as typing rather than a ticker.
+  function jitter(n) {
+    return n === 0 ? 0 : Math.round((Math.sin(n * 12.9898) * 43758.5453 % 1) * TYPE_MS * 0.35);
+  }
+
   var startWidth = window.innerWidth;
   function onResize() {
     // Mobile URL bars change height constantly; only bail on a real width change.
@@ -317,12 +376,21 @@
     cancelAnimationFrame(rafId);
     window.removeEventListener("resize", onResize);
     targets.forEach(function (el) { el.classList.add("hb-built"); });
+    typed.forEach(function (pair) {
+      Array.prototype.forEach.call(pair[0].querySelectorAll(".hb-ch"), function (c) { c.classList.add("on"); });
+      var caret = pair[0].querySelector(".hb-caret");
+      if (caret) caret.remove();
+    });
 
     var cleanup = function () {
       animations.forEach(function (a) { a.cancel(); });
       if (layer) layer.remove();
       if (pill) pill.remove();
       root.classList.remove("hb-running", "hb-armed");
+      typed.forEach(function (pair) {
+        pair[0].innerHTML = pair[1];
+        pair[0].removeAttribute("aria-label");
+      });
       targets.forEach(function (el) {
         el.classList.remove("hb-built");
         el.style.transitionDuration = "";
