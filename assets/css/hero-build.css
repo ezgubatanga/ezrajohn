@@ -367,3 +367,11 @@ html.hb-running .hero-section .hb-line {
 .ts-cursor {
   z-index: 1;
 }
+
+.ts-cursor span {
+  color: var(--ink, #fff);
+}
+
+.ts-cursor span em {
+  border-left-color: color-mix(in srgb, var(--ink, #fff) 40%, transparent);
+}

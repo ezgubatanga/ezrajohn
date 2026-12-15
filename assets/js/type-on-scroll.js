@@ -1,7 +1,7 @@
 /**
  * Scroll-triggered typing for section titles.
  *
- * Mark a heading with data-type-scroll. When it scrolls into view, one crew cursor
+ * Mark a heading with data-type-scroll (optionally "Name|Role|colour|label ink"). When it scrolls into view, one crew cursor
  * (the same style as the hero build) flies in, lands at the start of the title and
  * types it out letter by letter with a caret, then drifts off. Letters keep their
  * space while hidden so nothing reflows, and the original markup is put back when
@@ -17,7 +17,7 @@
   var TYPE_MS = 55; // per letter
   var FLY_MS = 750; // cursor flight to the title
   var CURSOR_SVG =
-    '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l13.5 7.2-6.1 1.5-3.1 5.8z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l13.5 7.2-6.1 1.5-3.1 5.8z" fill="currentColor" style="stroke:var(--ink,#fff)" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 
   var titles = Array.prototype.slice.call(document.querySelectorAll("[data-type-scroll]"));
   if (!titles.length) return;
@@ -71,8 +71,15 @@
     layer.setAttribute("aria-hidden", "true");
     var cursor = document.createElement("div");
     cursor.className = "hb-cursor ts-cursor";
-    cursor.style.cssText = "--c:#c51527;color:#c51527;opacity:0";
-    cursor.innerHTML = CURSOR_SVG + "<span>Lia<em>Type</em></span>";
+    // data-type-scroll="Name|Role|cursor colour|label text colour", picked per section
+    // so the cursor stands out from that section's background.
+    var cfg = (el.getAttribute("data-type-scroll") || "").split("|");
+    var name = cfg[0] || "Lia";
+    var role = cfg[1] || "Type";
+    var color = cfg[2] || "#c51527";
+    var ink = cfg[3] || "#fff";
+    cursor.style.cssText = "--c:" + color + ";--ink:" + ink + ";color:" + color + ";opacity:0";
+    cursor.innerHTML = CURSOR_SVG + "<span>" + name + "<em>" + role + "</em></span>";
     layer.appendChild(cursor);
     host.appendChild(layer);
 
