@@ -1,10 +1,11 @@
 /**
- * Hero "crew build" intro.
+ * "Crew build" intro (home hero and About page header).
  *
- * A small crew of labelled cursors flies in and assembles the hero: the headline
+ * A small crew of labelled cursors flies in and assembles the section marked
+ * [data-build-root]: the headline
  * is typed out letter by letter with a caret, layout guides draw in, each element gets a bounding box with its dimensions, and a progress
- * pill counts layers as they land. Plays on every visit to the home page (the
- * pill skips it) and never for prefers-reduced-motion.
+ * pill counts layers as they land. Plays on every visit to a page that arms it
+ * (the pill skips it) and never for prefers-reduced-motion.
  *
  * Performance: cursor paths are precomputed and run on the compositor via the
  * Web Animations API (transform/opacity only). The only per-frame JS is the
@@ -14,7 +15,7 @@
   "use strict";
 
   var root = document.documentElement;
-  var section = document.querySelector(".hero-section");
+  var section = document.querySelector("[data-build-root]") || document.querySelector(".hero-section");
 
   if (!root.classList.contains("hb-armed")) return;
   if (!section || !Element.prototype.animate) return disarm();
@@ -40,8 +41,9 @@
     '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l13.5 7.2-6.1 1.5-3.1 5.8z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 
   var targets = Array.prototype.slice.call(section.querySelectorAll("[data-build]"));
-  var contentBlock = section.querySelector(".hero-content");
-  if (contentBlock) contentBlock.classList.add("active"); // satisfy the generic scroll reveal
+  var contentBlock = section.querySelector("[data-build-content]") || section.querySelector(".hero-content");
+  // The build replaces the generic scroll reveal inside this section.
+  Array.prototype.forEach.call(section.querySelectorAll(".reveal"), function (el) { el.classList.add("active"); });
 
   var layer, pill, counterEl, barEl, labelEl;
   var animations = [];
@@ -54,13 +56,13 @@
   var TYPE_MS = 42; // per letter
   var LINE_PAUSE = 160; // between headline lines
 
-  // Only worth playing if the hero is actually on screen.
+  // Only worth playing if the section is actually on screen.
   if (section.getBoundingClientRect().bottom < 80 || window.scrollY > window.innerHeight * 0.5) {
     return teardown(true);
   }
 
   // Wait (briefly) for fonts and the portrait so the measured boxes are right.
-  var img = section.querySelector(".premium-frame img");
+  var img = section.querySelector('[data-build-tag="Image"] img');
   var waits = [];
   if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
   if (img && img.decode && !img.complete) waits.push(img.decode().catch(function () {}));
@@ -98,13 +100,15 @@
       var kind = tag === "Image" ? "image" : tag === "Button" ? "button" : "text";
       if (kind === "text" && el.classList.contains("hb-line")) kind = "type";
       var t;
+      var box0 = el.getBoundingClientRect();
       if (kind === "type") {
         // Headline lines are typed one after another, letter by letter.
         var chars = (el.textContent || "").length;
         t = { start: typeAt - 240, reveal: typeAt, wipe: chars * TYPE_MS, crew: 1 };
         typeAt = t.reveal + t.wipe + LINE_PAUSE;
       } else if (kind === "image") {
-        t = { start: 380, reveal: 1450, wipe: 1000, crew: mobile ? 2 : 4 };
+        // Small images (like the About avatar) only need a couple of hands.
+        t = { start: 380, reveal: 1450, wipe: 1000, crew: mobile || box0.width < 240 ? 2 : 4 };
       } else if (kind === "button") {
         t = { start: 1450 + buttonIndex * 170, reveal: 0, wipe: 450, crew: 1 };
         t.reveal = t.start + 260;
