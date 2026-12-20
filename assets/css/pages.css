@@ -1066,51 +1066,30 @@
   }
 }
 
-/* --- 8. PORTFOLIO FILTER SYSTEM --- */
-.filter-container {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
+/* --- 8. PORTFOLIO CATEGORIES --- */
+.portfolio-category {
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
-.filter-btn {
-  padding: 8px 20px;
-  background-color: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.portfolio-category:last-of-type {
+  padding-bottom: 100px;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--bg-primary);
+.portfolio-category-header {
+  border-top: 1px solid var(--border-color);
+  padding-top: 32px;
+  margin-bottom: 32px;
 }
 
-.portfolio-search {
-  max-width: 400px;
-  margin: 0 auto 50px auto;
-  position: relative;
+.portfolio-category-header h2 {
+  font-size: 2rem;
+  margin-bottom: 8px;
 }
 
-.portfolio-search input {
-  padding-left: 44px;
-}
-
-.portfolio-search svg {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  pointer-events: none;
+.portfolio-category-header p {
+  font-size: 1rem;
+  margin: 0;
 }
 
 /* --- 9. CASE STUDIES WRITEUPS --- */
