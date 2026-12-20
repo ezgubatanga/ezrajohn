@@ -1,6 +1,6 @@
 /* ==========================================================================
-   HERO "CREW BUILD" INTRO
-   A crew of labelled cursors assembles the hero on first load.
+   "CREW BUILD" INTRO
+   A crew of labelled cursors assembles the home hero / About header on load.
    Only animates transform / opacity / clip-path; the overlay is removed when done.
    ========================================================================== */
 
@@ -8,48 +8,56 @@
   display: inline-block;
 }
 
-/* --- Pending state (set before first paint by the inline script in <head>) --- */
-html.hb-armed .hero-content.reveal {
-  /* The build replaces the generic scroll reveal for the hero. */
+/* --- Pending state (set before first paint by the inline script in <head>) ---
+   The section being built is marked [data-build-root]: the home hero and the
+   About page header. */
+[data-build-root] {
+  position: relative;
+}
+
+html.hb-armed [data-build-root] .reveal {
+  /* The build replaces the generic scroll reveal for this section. */
   opacity: 1;
   transform: none;
   transition: none;
 }
 
-html.hb-armed .hero-section [data-build] {
+html.hb-armed [data-build-root] [data-build] {
   opacity: 0;
 }
 
-html.hb-running .hero-section [data-build] {
+html.hb-running [data-build-root] [data-build] {
   transition:
     opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-html.hb-running .hero-section [data-build]:not(.hb-built) {
+html.hb-running [data-build-root] [data-build]:not(.hb-built) {
   opacity: 0;
 }
 
-html.hb-running .hero-section .hero-subtitle:not(.hb-built) {
+/* Body copy and cards wipe in from the left */
+html.hb-running [data-build-root] [data-build-tag="Text"]:not(.hb-built),
+html.hb-running [data-build-root] [data-build-tag="Card"]:not(.hb-built) {
   clip-path: inset(0 100% 0 0);
 }
 
-html.hb-running .hero-section .btn[data-build]:not(.hb-built) {
+html.hb-running [data-build-root] [data-build-tag="Button"]:not(.hb-built) {
   transform: scale(0.92);
 }
 
-html.hb-running .hero-section .premium-frame:not(.hb-built) {
+html.hb-running [data-build-root] [data-build-tag="Image"]:not(.hb-built) {
   clip-path: inset(100% 0 0 0);
 }
 
-html.hb-running .hero-section [data-build].hb-built {
+html.hb-running [data-build-root] [data-build].hb-built {
   opacity: 1;
   clip-path: inset(-10% -10% -10% -10%);
 }
 
 /* --- Typewriter headline: the line shows at once, its letters appear one by one --- */
-html.hb-running .hero-section .hb-line {
+html.hb-running [data-build-root] .hb-line {
   transition: none;
   clip-path: none;
 }
