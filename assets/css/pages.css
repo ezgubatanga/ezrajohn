@@ -956,16 +956,6 @@
   }
 }
 
-/* About header: clean white like the home Pillars section, keeping the subtle site grid */
-.about-intro {
-  background-color: #ffffff;
-  background-image:
-    linear-gradient(rgba(24, 30, 116, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(24, 30, 116, 0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  background-attachment: fixed;
-}
-
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
