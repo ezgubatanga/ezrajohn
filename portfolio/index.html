@@ -47,125 +47,20 @@
     <section class="section" style="padding-top: calc(var(--header-height) + 60px); padding-bottom: 40px;">
       <div class="container text-center" style="text-align: center;">
         <h1 style="font-size: 3rem; margin-bottom: 16px;">Curated Portfolio</h1>
-        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Filter projects by category to explore campaigns
-          scaled, assets designed, and platforms built.</p>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Selected work in graphic design, digital marketing,
+          and web development.</p>
       </div>
     </section>
 
-    <!-- FILTER & SEARCH PANEL -->
-    <section class="section" style="padding-top: 0; padding-bottom: 20px;">
+    <!-- GRAPHIC DESIGN -->
+    <section class="section portfolio-category" id="graphic-design" aria-labelledby="graphic-design-title">
       <div class="container">
-        <!-- Search bar -->
-        <div class="portfolio-search reveal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="project-search" class="form-control"
-            placeholder="Search projects, stacks, or metrics...">
+        <div class="portfolio-category-header reveal">
+          <h2 id="graphic-design-title">Graphic Design</h2>
+          <p>Brand identities, packaging, print, and social graphics.</p>
         </div>
-
-        <!-- Filter tabs -->
-        <div class="filter-container reveal reveal-delay-1">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="social-media">Social Media</button>
-          <button class="filter-btn" data-filter="paid-ads">Paid Ads</button>
-          <button class="filter-btn" data-filter="graphic-design">Graphic Design</button>
-          <button class="filter-btn" data-filter="websites">Websites</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO GRID -->
-    <section class="section" style="padding-top: 20px;">
-      <div class="container">
-        <div class="portfolio-grid" id="project-grid">
-
-          <!-- Card 1: Eventful Wedding Pages -->
-          <div class="card portfolio-card reveal" data-category="websites">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/eventful.webp" alt="Eventful Wedding Pages Web App" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Websites</span>
-              <h3>Eventful Wedding Pages</h3>
-              <p>A premium dark-themed SaaS wedding builder and RSVP dashboard. Created complete layouts, database
-                models, Resend emails, and Supabase integration.</p>
-              <a href="/case-studies/#eventful" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 2: Betty's Social Media -->
-          <div class="card portfolio-card reveal" data-category="social-media">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/bettys.png" alt="Betty's Bakehouse Social Media" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Social Media</span>
-              <h3>Betty's Bakehouse SMM</h3>
-              <p>Built a digital community from 0 to 13k engaged followers. Directed local influencer reviews, styled
-                food assets, and structured the organic calendar pipeline.</p>
-              <a href="/case-studies/#bettys" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 3: Ezra Philippines Meta Ads -->
-          <div class="card portfolio-card reveal" data-category="paid-ads">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/ezra_ph.webp" alt="Ezra Philippines Facebook Campaigns"
-                class="portfolio-card-img" loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Paid Ads</span>
-              <h3>Ezra Philippines Facebook Ads</h3>
-              <p>Managed and scaled Facebook Ads for a personal care e-commerce brand, optimizing ROAS and generating
-                millions in revenue on a low 200,000 PHP budget spend.</p>
-              <a href="/case-studies/#ezraph" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 4: Betty's Restaurant Local Ads -->
-          <div class="card portfolio-card reveal" data-category="paid-ads">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/bettys.png" alt="Betty's Meta Ads local campaigns" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Paid Ads</span>
-              <h3>Betty's Restaurant Ads</h3>
-              <p>Structured hyper-local Meta Ad campaigns targeted at families and food enthusiasts. Focused on customer
-                acquisition, and Google Reviews amplification.</p>
-              <a href="/case-studies/#bettys" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 5: Ezra Philippines Packaging Design -->
+        <div class="portfolio-grid">
+          <!-- Ezra Philippines Packaging Design -->
           <div class="card portfolio-card reveal" data-category="graphic-design">
             <div class="portfolio-card-wrapper">
               <img src="/assets/images/ezra_ph.webp" alt="Ezra Philippines Package Design" class="portfolio-card-img"
@@ -186,7 +81,7 @@
             </div>
           </div>
 
-          <!-- Card 6: Betty's Bakehouse Creative Assets -->
+          <!-- Betty's Bakehouse Creative Assets -->
           <div class="card portfolio-card reveal" data-category="graphic-design">
             <div class="portfolio-card-wrapper">
               <img src="/assets/images/bettys.png" alt="Betty's Bakehouse Social Graphics" class="portfolio-card-img"
@@ -206,7 +101,112 @@
               </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- DIGITAL MARKETING -->
+    <section class="section portfolio-category" id="digital-marketing" aria-labelledby="digital-marketing-title">
+      <div class="container">
+        <div class="portfolio-category-header reveal">
+          <h2 id="digital-marketing-title">Digital Marketing</h2>
+          <p>Organic social media growth and paid ad campaigns that drive revenue.</p>
+        </div>
+        <div class="portfolio-grid">
+          <!-- Betty's Social Media -->
+          <div class="card portfolio-card reveal" data-category="social-media">
+            <div class="portfolio-card-wrapper">
+              <img src="/assets/images/bettys.png" alt="Betty's Bakehouse Social Media" class="portfolio-card-img"
+                loading="lazy">
+            </div>
+            <div class="portfolio-card-body">
+              <span class="portfolio-card-category">Social Media</span>
+              <h3>Betty's Bakehouse SMM</h3>
+              <p>Built a digital community from 0 to 13k engaged followers. Directed local influencer reviews, styled
+                food assets, and structured the organic calendar pipeline.</p>
+              <a href="/case-studies/#bettys" class="portfolio-card-link">
+                Read Case Study
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Ezra Philippines Meta Ads -->
+          <div class="card portfolio-card reveal" data-category="paid-ads">
+            <div class="portfolio-card-wrapper">
+              <img src="/assets/images/ezra_ph.webp" alt="Ezra Philippines Facebook Campaigns"
+                class="portfolio-card-img" loading="lazy">
+            </div>
+            <div class="portfolio-card-body">
+              <span class="portfolio-card-category">Paid Ads</span>
+              <h3>Ezra Philippines Facebook Ads</h3>
+              <p>Managed and scaled Facebook Ads for a personal care e-commerce brand, optimizing ROAS and generating
+                millions in revenue on a low 200,000 PHP budget spend.</p>
+              <a href="/case-studies/#ezraph" class="portfolio-card-link">
+                Read Case Study
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Betty's Restaurant Local Ads -->
+          <div class="card portfolio-card reveal" data-category="paid-ads">
+            <div class="portfolio-card-wrapper">
+              <img src="/assets/images/bettys.png" alt="Betty's Meta Ads local campaigns" class="portfolio-card-img"
+                loading="lazy">
+            </div>
+            <div class="portfolio-card-body">
+              <span class="portfolio-card-category">Paid Ads</span>
+              <h3>Betty's Restaurant Ads</h3>
+              <p>Structured hyper-local Meta Ad campaigns targeted at families and food enthusiasts. Focused on customer
+                acquisition, and Google Reviews amplification.</p>
+              <a href="/case-studies/#bettys" class="portfolio-card-link">
+                Read Case Study
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEB DEVELOPMENT -->
+    <section class="section portfolio-category" id="web-development" aria-labelledby="web-development-title">
+      <div class="container">
+        <div class="portfolio-category-header reveal">
+          <h2 id="web-development-title">Web Development</h2>
+          <p>Websites and web apps, from layout to database.</p>
+        </div>
+        <div class="portfolio-grid">
+          <!-- Eventful Wedding Pages -->
+          <div class="card portfolio-card reveal" data-category="web-development">
+            <div class="portfolio-card-wrapper">
+              <img src="/assets/images/eventful.webp" alt="Eventful Wedding Pages Web App" class="portfolio-card-img"
+                loading="lazy">
+            </div>
+            <div class="portfolio-card-body">
+              <span class="portfolio-card-category">Web Development</span>
+              <h3>Eventful Wedding Pages</h3>
+              <p>A premium dark-themed SaaS wedding builder and RSVP dashboard. Created complete layouts, database
+                models, Resend emails, and Supabase integration.</p>
+              <a href="/case-studies/#eventful" class="portfolio-card-link">
+                Read Case Study
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -217,8 +217,6 @@
 
   <!-- Global scripts -->
   <script src="/assets/js/main.js"></script>
-  <!-- Portfolio scripts -->
-  <script src="/assets/js/portfolio.js"></script>
 </body>
 
 </html>
