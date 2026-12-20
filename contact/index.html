@@ -38,58 +38,243 @@
       display: none !important;
     }
 
-    /* Form BG Red */
+    /* ---- Contact form card ---- */
     .contact-form-card {
-      background-color: var(--accent-indigo) !important;
-      border-color: var(--accent-indigo) !important;
+      background: linear-gradient(155deg, #d41a2d 0%, var(--accent-indigo) 45%, #9e0f1e 100%) !important;
+      border: none !important;
       color: #ffffff;
       min-height: 500px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      padding: 44px !important;
+      box-shadow: 0 24px 60px rgba(197, 21, 39, 0.28), 0 6px 18px rgba(24, 30, 116, 0.08) !important;
+      isolation: isolate;
+    }
+
+    /* The form is a place to type, so it stays put on hover */
+    .contact-form-card:hover {
+      transform: none;
+      box-shadow: 0 24px 60px rgba(197, 21, 39, 0.28), 0 6px 18px rgba(24, 30, 116, 0.08) !important;
+    }
+
+    /* Soft glow and faint grid echo the page background */
+    .contact-form-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(420px circle at 100% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 30px 30px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 30px 30px;
+      -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+      mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
     }
 
     #contact-form {
       width: 100%;
     }
 
-    .contact-form-card label {
-      color: #ffffff !important;
+    .form-intro {
+      margin-bottom: 30px;
     }
 
-    .contact-form-card .form-control {
+    .form-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .form-eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+    }
+
+    .form-intro h2 {
       color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.1) !important;
-      border-color: rgba(255, 255, 255, 0.2) !important;
+      font-size: 1.9rem;
+      line-height: 1.15;
+      margin-bottom: 6px;
     }
 
-    .contact-form-card select.form-control {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    .form-intro p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-form-card .form-group {
+      margin-bottom: 20px;
+    }
+
+    .contact-form-card label,
+    .contact-form-card legend {
+      display: block;
+      color: #ffffff !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      padding: 0;
+    }
+
+    /* Solid fields read clearly against the red */
+    .contact-form-card .form-control {
+      color: var(--text-primary);
+      background-color: #ffffff !important;
+      border: 1.5px solid transparent !important;
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: 0 2px 6px rgba(80, 0, 10, 0.12);
+    }
+
+    .contact-form-card textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
     }
 
     .contact-form-card .form-control::placeholder {
-      color: rgba(255, 255, 255, 0.6);
+      color: #9a9aa3;
     }
 
     .contact-form-card .form-control:focus {
-      background-color: rgba(255, 255, 255, 0.15) !important;
-      border-color: #ffffff !important;
+      border-color: var(--accent-violet) !important;
+      box-shadow: 0 0 0 4px rgba(255, 254, 234, 0.45);
     }
 
-    .contact-form-card select option {
-      color: var(--text-primary);
-      background-color: var(--bg-primary);
+    /* Scope picker: pill chips instead of a dropdown */
+    .scope-group {
+      border: none;
+      margin: 0 0 20px;
+      padding: 0;
+      min-width: 0;
     }
 
-    /* Button Cream */
+    .scope-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .scope-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .scope-option span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .scope-option span:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+
+    .scope-option input:checked + span {
+      background: var(--bg-primary);
+      border-color: var(--bg-primary);
+      color: var(--accent-indigo);
+      font-weight: 600;
+    }
+
+    .scope-option input:focus-visible + span {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    /* Send button */
     #submit-btn {
-      background: var(--bg-primary) !important;
-      color: var(--accent-indigo) !important;
-      box-shadow: none !important;
+      width: 100%;
+      margin-top: 6px;
+      padding: 15px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      background: var(--accent-violet) !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 24px rgba(24, 30, 116, 0.35) !important;
+    }
+
+    #submit-btn svg {
+      transition: transform 0.25s ease;
     }
 
     #submit-btn:hover {
-      background: #ffffff !important;
+      background: #232b9a !important;
+      transform: translateY(-2px);
+    }
+
+    #submit-btn:hover svg {
+      transform: translate(3px, -3px);
+    }
+
+    #submit-btn:disabled {
+      opacity: 0.85;
+      cursor: wait;
+      transform: none;
+    }
+
+    .form-footnote {
+      display: block;
+      margin: 14px 0 0;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+    }
+
+    .form-footnote svg {
+      vertical-align: -2px;
+      margin-right: 4px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 600px) {
+      .contact-form-card {
+        padding: 28px 22px !important;
+        border-radius: 18px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .form-intro h2 {
+        font-size: 1.6rem;
+      }
     }
 
     /* Success & Error Feedback Styles */
@@ -265,26 +450,35 @@
 
               <div id="form-error-message"></div>
 
-              <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+              <div class="form-intro">
+                <span class="form-eyebrow">Open to new work</span>
+                <h2>Send me a message</h2>
+                <p>Share a few details and I'll reply within 24 hours.</p>
               </div>
 
-              <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" class="form-control" placeholder="johndoe@example.com"
-                  required>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Your Name</label>
+                  <input type="text" id="name" name="name" class="form-control" placeholder="John Doe"
+                    autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="johndoe@example.com"
+                    autocomplete="email" required>
+                </div>
               </div>
 
-              <div class="form-group">
-                <label for="role">Role / Project Scope</label>
-                <select id="role" name="role" class="form-control">
-                  <option value="Full-time Recruitment">Full-time Recruitment</option>
-                  <option value="Freelance / Project Inquiry">Freelance / Project Inquiry</option>
-                  <option value="Consultation">Consultation</option>
-                  <option value="Other Inquiry">Other Inquiry</option>
-                </select>
-              </div>
+              <fieldset class="scope-group">
+                <legend>What's this about?</legend>
+                <div class="scope-options">
+                  <label class="scope-option"><input type="radio" name="role" value="Full-time Recruitment" checked><span>Full-time role</span></label>
+                  <label class="scope-option"><input type="radio" name="role" value="Freelance / Project Inquiry"><span>Freelance project</span></label>
+                  <label class="scope-option"><input type="radio" name="role" value="Consultation"><span>Consultation</span></label>
+                  <label class="scope-option"><input type="radio" name="role" value="Other Inquiry"><span>Something else</span></label>
+                </div>
+              </fieldset>
 
               <div class="form-group">
                 <label for="message">Your Message</label>
@@ -292,9 +486,22 @@
                   placeholder="Tell me about your brand, role, or website specifications..." required></textarea>
               </div>
 
-              <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
+              <button type="submit" id="submit-btn" class="btn btn-primary">
                 Send Message
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
               </button>
+              <p class="form-footnote">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Your details go straight to my inbox and nowhere else.
+              </p>
             </form>
 
             <!-- Success Alert Container -->
@@ -354,22 +561,10 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = 'Sending Message... <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin-icon" style="animation: spin 1s linear infinite;"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>';
 
-            // Style definitions for spin icon
-          if (!document.getElementById("spin-style")) {
-            const style = document.createElement("style");
-            style.id = "spin-style";
-            style.innerHTML = `
-            @keyframes spin {
-              0 % { transform: rotate(0deg); }
-              100 % { transform: rotate(360deg); }
-            }
-            `;
-            document.head.appendChild(style);
-          }
-
           const name = document.getElementById("name").value.trim();
           const email = document.getElementById("email").value.trim();
-          const role = document.getElementById("role").value;
+          const checkedRole = contactForm.querySelector('input[name="role"]:checked');
+          const role = checkedRole ? checkedRole.value : "";
           const message = document.getElementById("message").value.trim();
 
           const payload = {
