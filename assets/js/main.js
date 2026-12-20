@@ -224,3 +224,18 @@ function initCounterAnimations() {
 
   counters.forEach(counter => countObserver.observe(counter));
 }
+
+// Portfolio gallery viewer: buttons with data-open-gallery open the matching <dialog>
+document.querySelectorAll('[data-open-gallery]').forEach(button => {
+  const dialog = document.getElementById(button.dataset.openGallery);
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+
+  button.addEventListener('click', () => dialog.showModal());
+  dialog.querySelectorAll('[data-close-gallery]').forEach(close => {
+    close.addEventListener('click', () => dialog.close());
+  });
+  // Close when the backdrop (outside the dialog box) is clicked
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+});

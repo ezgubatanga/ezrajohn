@@ -60,6 +60,30 @@
           <p>Brand identities, packaging, print, and social graphics.</p>
         </div>
         <div class="portfolio-grid">
+          <!-- Tripzone Travel & Tours Brochure -->
+          <div class="card portfolio-card reveal" data-category="graphic-design">
+            <div class="portfolio-card-wrapper">
+              <img src="/assets/images/tripzone/banner-800.webp"
+                srcset="/assets/images/tripzone/banner-800.webp 800w, /assets/images/tripzone/banner-1600.webp 1600w"
+                sizes="(max-width: 760px) 100vw, 400px"
+                alt="Tripzone Travel &amp; Tours Heart of Holiness pilgrimage brochure cover"
+                class="portfolio-card-img portfolio-card-img--poster" loading="lazy">
+            </div>
+            <div class="portfolio-card-body">
+              <span class="portfolio-card-category">Graphic Design</span>
+              <h3>Tripzone Travel &amp; Tours Brochure</h3>
+              <p>Designed a promo banner and two-page itinerary brochure for the Heart of Holiness Jubilee 2025
+                pilgrimage across Italy, France, and Spain, covering the day-by-day itinerary, tour rates, inclusions,
+                and booking policy.</p>
+              <button type="button" class="portfolio-card-link portfolio-card-button" data-open-gallery="tripzone-gallery">
+                View Brochure
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
           <!-- Ezra Philippines Packaging Design -->
           <div class="card portfolio-card reveal" data-category="graphic-design">
             <div class="portfolio-card-wrapper">
@@ -216,6 +240,31 @@
   <div id="footer-placeholder"></div>
 
   <!-- Global scripts -->
+  <!-- Tripzone brochure viewer -->
+  <dialog class="gallery-dialog" id="tripzone-gallery" aria-labelledby="tripzone-gallery-title">
+    <div class="gallery-dialog-header">
+      <h2 id="tripzone-gallery-title">Tripzone Travel &amp; Tours Brochure</h2>
+      <button type="button" class="gallery-dialog-close" data-close-gallery aria-label="Close brochure">&times;</button>
+    </div>
+    <div class="gallery-dialog-body">
+      <figure>
+        <img src="/assets/images/tripzone/banner-1600.webp" width="1600" height="2133" loading="lazy"
+          alt="Heart of Holiness banner with tour date and contact details">
+        <figcaption>Promo banner</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/images/tripzone/page-1-1600.webp" width="1600" height="2133" loading="lazy"
+          alt="Brochure page 1: itinerary from November 9 to 21">
+        <figcaption>Brochure page 1, itinerary</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/images/tripzone/page-2-1600.webp" width="1600" height="2133" loading="lazy"
+          alt="Brochure page 2: itinerary, tour rate, inclusions, and booking policy">
+        <figcaption>Brochure page 2, rates and policies</figcaption>
+      </figure>
+    </div>
+  </dialog>
+
   <script src="/assets/js/main.js"></script>
 </body>
 
