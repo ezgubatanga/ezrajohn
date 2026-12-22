@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/webp" href="/assets/icons/favicon.webp">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventful Wedding Pages | Ezra John Gubatanga</title>
+  <meta name="description" content="How I designed and built a wedding website and live RSVP dashboard with Supabase, Vercel and Resend.">
+  <link rel="canonical" href="https://ezrajohn.work/case-studies/eventful/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ezrajohn.work/case-studies/eventful/">
+  <meta property="og:title" content="Eventful Wedding Pages">
+  <meta property="og:description" content="How I designed and built a wedding website and live RSVP dashboard with Supabase, Vercel and Resend.">
+  <meta property="og:image" content="https://ezrajohn.work/assets/images/ezra-john-sharing.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eventful Wedding Pages">
+  <meta name="twitter:description" content="How I designed and built a wedding website and live RSVP dashboard with Supabase, Vercel and Resend.">
+  <meta name="twitter:image" content="https://ezrajohn.work/assets/images/ezra-john-sharing.jpg">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <main>
+    <section class="on-red page-head">
+      <div class="wrap split case-head">
+        <div class="stack">
+          <h1>A guest list that keeps itself up to date.</h1>
+          <p>How I designed, built and launched wedding pages with live RSVPs for Filipino couples.</p>
+          <p class="role">Founder and web developer, 2026 to now</p>
+        </div>
+        <img class="photo shot" src="/assets/images/eventful.webp" width="362" height="225" alt="Eventful RSVP dashboard showing guest totals and meal choices">
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="case">
+        <h2>The problem</h2>
+        <div class="prose">
+          <p>Couples track replies, plus-ones, meals and seats across spreadsheets and group chats. Things get lost, and somebody has to chase every guest.</p>
+        </div>
+      </section>
+      <section class="case">
+        <h2>What I did</h2>
+        <div class="prose">
+          <p><strong>Put the invitation and the guest list in one place.</strong> Guests reply on the wedding page, and the couple sees attendance, meals and headcount change as it happens.</p>
+          <p><strong>Automated the confirmations.</strong> Each RSVP triggers an email through Resend, so nobody confirms replies by hand.</p>
+          <p><strong>Kept guest data private.</strong> Row-level security in Supabase means each wedding can only be read by the people it belongs to.</p>
+          <p><strong>Designed it for phones.</strong> The dashboard is built to be checked from anywhere, by people who are busy planning a wedding.</p>
+        </div>
+      </section>
+      <section class="case">
+        <h2>The stack</h2>
+        <div class="prose">
+          <p>Supabase for the database and sign-in, Vercel for hosting, Resend for email, with Claude Code, Cursor and GitHub in the workflow.</p>
+        </div>
+      </section>
+      <section class="case">
+        <h2>See it</h2>
+        <div class="prose">
+          <a class="btn btn-navy" href="https://eventful.page/anna-and-marco" target="_blank" rel="noopener noreferrer">Open the demo wedding page</a>
+        </div>
+      </section>
+      <section class="case">
+        <h2>What I learned</h2>
+        <div class="prose">
+          <p>Get the database structure and security rules right first. Everything built on top of them was quicker and safer for it.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="on-navy next">
+      <div class="wrap"><a href="/case-studies/bettys/">Next story<span class="display">Betty's: from no followers to 13K</span></a></div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

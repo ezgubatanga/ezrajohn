@@ -6,241 +6,107 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | Ezra John Gubatanga</title>
-
-  <!-- SEO Meta -->
   <meta name="description"
     content="Explore Ezra John Gubatanga's professional portfolio, including custom websites, paid advertising campaigns, social media marketing grids, and graphic design assets.">
   <meta name="keywords"
     content="Portfolio Web Developer Philippines, Digital Marketing Campaigns, Meta Ads Case Studies, Graphic Designer Manila">
   <link rel="canonical" href="https://ezrajohn.work/portfolio/">
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ezrajohn.work/portfolio/">
   <meta property="og:title" content="Portfolio of Ezra John Gubatanga">
   <meta property="og:description"
     content="View digital products, scaled campaigns, and creative assets designed for business growth.">
   <meta property="og:image" content="https://ezrajohn.work/assets/images/ezra-john-sharing.jpg">
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portfolio of Ezra John Gubatanga">
   <meta name="twitter:description"
     content="View digital products, scaled campaigns, and creative assets designed for business growth.">
   <meta name="twitter:image" content="https://ezrajohn.work/assets/images/ezra-john-sharing.jpg">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 
 <body>
-
-  <!-- Decorative Grid Background Layer -->
-  <div class="grid-bg"></div>
-
-  <!-- Component Navigation Header -->
   <div id="header-placeholder"></div>
 
   <main>
-    <!-- PAGE HEADER -->
-    <section class="section" style="padding-top: calc(var(--header-height) + 60px); padding-bottom: 40px;">
-      <div class="container text-center" style="text-align: center;">
-        <h1 style="font-size: 3rem; margin-bottom: 16px;">Curated Portfolio</h1>
-        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Selected work in graphic design, digital marketing,
-          and web development.</p>
+    <section class="page-head">
+      <div class="wrap">
+        <h1 class="on-white">Portfolio</h1>
+        <p class="lead">Selected work in graphic design, digital marketing and web development.</p>
       </div>
     </section>
-
-    <!-- GRAPHIC DESIGN -->
-    <section class="section portfolio-category" id="graphic-design" aria-labelledby="graphic-design-title">
-      <div class="container">
-        <div class="portfolio-category-header reveal">
-          <h2 id="graphic-design-title">Graphic Design</h2>
-          <p>Brand identities, packaging, print, and social graphics.</p>
-        </div>
-        <div class="portfolio-grid">
-          <!-- Tripzone Travel & Tours Brochure -->
-          <div class="card portfolio-card reveal" data-category="graphic-design">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/tripzone/banner-800.webp"
-                srcset="/assets/images/tripzone/banner-800.webp 800w, /assets/images/tripzone/banner-1600.webp 1600w"
-                sizes="(max-width: 760px) 100vw, 400px"
-                alt="Tripzone Travel &amp; Tours Heart of Holiness pilgrimage brochure cover"
-                class="portfolio-card-img portfolio-card-img--poster" loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Graphic Design</span>
-              <h3>Tripzone Travel &amp; Tours Brochure</h3>
-              <p>Designed a promo banner and two-page itinerary brochure for the Heart of Holiness Jubilee 2025
-                pilgrimage across Italy, France, and Spain, covering the day-by-day itinerary, tour rates, inclusions,
-                and booking policy.</p>
-              <button type="button" class="portfolio-card-link portfolio-card-button" data-open-gallery="tripzone-gallery">
-                View Brochure
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
-            </div>
+    <div class="section-tight">
+      <div class="wrap">
+        <section class="category" id="graphic-design" aria-labelledby="graphic-design-title">
+          <div class="category-head ruled">
+            <h2 class="title-md" id="graphic-design-title">Graphic Design</h2>
+            <p>Brand identities, packaging, print and social graphics.</p>
           </div>
-          <!-- Ezra Philippines Packaging Design -->
-          <div class="card portfolio-card reveal" data-category="graphic-design">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/ezra_ph.webp" alt="Ezra Philippines Package Design" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Graphic Design</span>
-              <h3>Ezra Philippines Identity</h3>
-              <p>Designed clean product packaging boxes, labels, brand tags, stickers, and web banners, maintaining a
-                premium minimalist identity for a hair care brand.</p>
-              <a href="/case-studies/#ezraph" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
+          <div class="cards">
+          <article class="card">
+            <img class="photo" src="/assets/images/tripzone/banner-800.webp" alt="Tripzone Travel &amp; Tours Heart of Holiness pilgrimage banner" loading="lazy" style="object-position: 50% 30%">
+            <h3>Tripzone Travel &amp; Tours brochure</h3>
+            <p>A promo banner and two-page brochure for the Heart of Holiness Jubilee 2025 pilgrimage across Italy, France and Spain.</p>
+            <button type="button" class="more" data-open-gallery="tripzone-gallery">View brochure</button>
+          </article>
+          <article class="card">
+            <img class="photo" src="/assets/images/ezra_ph.webp" alt="Rows of packed Ezra Philippines orders" loading="lazy">
+            <h3>Ezra Philippines identity</h3>
+            <p>Packaging boxes, labels, tags, stickers and web banners for a premium, minimalist hair care brand.</p>
+            <a class="more" href="/case-studies/ezra-philippines/">Read the Ezra Philippines story</a>
+          </article>
+          <article class="card">
+            <img class="photo" src="/assets/images/visuals.webp" alt="Pastries and coffee, styled for Betty's" loading="lazy">
+            <h3>Betty's social assets</h3>
+            <p>Weekly social graphics, templates, in-store menus and posters in line with Betty's heritage brand.</p>
+            <a class="more" href="/case-studies/bettys/">Read Betty's story</a>
+          </article>
           </div>
-
-          <!-- Betty's Bakehouse Creative Assets -->
-          <div class="card portfolio-card reveal" data-category="graphic-design">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/bettys.png" alt="Betty's Bakehouse Social Graphics" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Graphic Design</span>
-              <h3>Betty's Social Assets</h3>
-              <p>Created weekly high-impact social media assets, graphic templates, in-store print menus, and posters
-                aligned with Betty's heritage brand guidelines.</p>
-              <a href="/case-studies/#bettys" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
+        </section>
+        <section class="category" id="digital-marketing" aria-labelledby="digital-marketing-title">
+          <div class="category-head ruled">
+            <h2 class="title-md" id="digital-marketing-title">Digital Marketing</h2>
+            <p>Social media growth and paid ad campaigns.</p>
           </div>
-        </div>
+          <div class="cards">
+          <article class="card">
+            <img class="photo" src="/assets/images/bettys.webp" alt="The entrance of Betty's Ilonggo Table and Bakehouse" loading="lazy">
+            <h3>Betty's social media</h3>
+            <p>From 0 to 13K followers, with influencer visits, styled food content and a planned calendar.</p>
+            <a class="more" href="/case-studies/bettys/">Read Betty's story</a>
+          </article>
+          <article class="card">
+            <img class="photo" src="/assets/images/ezra_ph.webp" alt="Rows of packed Ezra Philippines orders" loading="lazy">
+            <h3>Ezra Philippines Facebook ads</h3>
+            <p>15,000+ orders shipped and millions of pesos in sales on a ₱200,000 ad budget.</p>
+            <a class="more" href="/case-studies/ezra-philippines/">Read the Ezra Philippines story</a>
+          </article>
+          <article class="card">
+            <img class="photo" src="/assets/images/IMG_1733-opt.jpg" alt="Betty's sign above the restaurant doors" loading="lazy" style="object-position: 50% 0">
+            <h3>Betty's restaurant ads</h3>
+            <p>Local Meta ads for families and food lovers, focused on new customers and Google reviews.</p>
+            <a class="more" href="/case-studies/bettys/">Read Betty's story</a>
+          </article>
+          </div>
+        </section>
+        <section class="category" id="web-development" aria-labelledby="web-development-title">
+          <div class="category-head ruled">
+            <h2 class="title-md" id="web-development-title">Web Development</h2>
+            <p>Websites and web apps, from layout to database.</p>
+          </div>
+          <div class="cards">
+          <article class="card">
+            <img class="photo shot" src="/assets/images/eventful.webp" alt="Eventful RSVP dashboard" loading="lazy">
+            <h3>Eventful Wedding Pages</h3>
+            <p>A wedding website builder with a live RSVP dashboard, automatic emails and a Supabase database.</p>
+            <a class="more" href="/case-studies/eventful/">Read the Eventful story</a>
+          </article>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
-    <!-- DIGITAL MARKETING -->
-    <section class="section portfolio-category" id="digital-marketing" aria-labelledby="digital-marketing-title">
-      <div class="container">
-        <div class="portfolio-category-header reveal">
-          <h2 id="digital-marketing-title">Digital Marketing</h2>
-          <p>Organic social media growth and paid ad campaigns that drive revenue.</p>
-        </div>
-        <div class="portfolio-grid">
-          <!-- Betty's Social Media -->
-          <div class="card portfolio-card reveal" data-category="social-media">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/bettys.png" alt="Betty's Bakehouse Social Media" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Social Media</span>
-              <h3>Betty's Bakehouse SMM</h3>
-              <p>Built a digital community from 0 to 13k engaged followers. Directed local influencer reviews, styled
-                food assets, and structured the organic calendar pipeline.</p>
-              <a href="/case-studies/#bettys" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Ezra Philippines Meta Ads -->
-          <div class="card portfolio-card reveal" data-category="paid-ads">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/ezra_ph.webp" alt="Ezra Philippines Facebook Campaigns"
-                class="portfolio-card-img" loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Paid Ads</span>
-              <h3>Ezra Philippines Facebook Ads</h3>
-              <p>Managed and scaled Facebook Ads for a personal care e-commerce brand, optimizing ROAS and generating
-                millions in revenue on a low 200,000 PHP budget spend.</p>
-              <a href="/case-studies/#ezraph" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Betty's Restaurant Local Ads -->
-          <div class="card portfolio-card reveal" data-category="paid-ads">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/bettys.png" alt="Betty's Meta Ads local campaigns" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Paid Ads</span>
-              <h3>Betty's Restaurant Ads</h3>
-              <p>Structured hyper-local Meta Ad campaigns targeted at families and food enthusiasts. Focused on customer
-                acquisition, and Google Reviews amplification.</p>
-              <a href="/case-studies/#bettys" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WEB DEVELOPMENT -->
-    <section class="section portfolio-category" id="web-development" aria-labelledby="web-development-title">
-      <div class="container">
-        <div class="portfolio-category-header reveal">
-          <h2 id="web-development-title">Web Development</h2>
-          <p>Websites and web apps, from layout to database.</p>
-        </div>
-        <div class="portfolio-grid">
-          <!-- Eventful Wedding Pages -->
-          <div class="card portfolio-card reveal" data-category="web-development">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/eventful.webp" alt="Eventful Wedding Pages Web App" class="portfolio-card-img"
-                loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">Web Development</span>
-              <h3>Eventful Wedding Pages</h3>
-              <p>A premium dark-themed SaaS wedding builder and RSVP dashboard. Created complete layouts, database
-                models, Resend emails, and Supabase integration.</p>
-              <a href="/case-studies/#eventful" class="portfolio-card-link">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Component Footer -->
-  <div id="footer-placeholder"></div>
-
-  <!-- Global scripts -->
-  <!-- Tripzone brochure viewer -->
   <dialog class="gallery-dialog" id="tripzone-gallery" aria-labelledby="tripzone-gallery-title">
     <div class="gallery-dialog-header">
       <h2 id="tripzone-gallery-title">Tripzone Travel &amp; Tours Brochure</h2>
@@ -264,6 +130,9 @@
       </figure>
     </div>
   </dialog>
+  </main>
+
+  <div id="footer-placeholder"></div>
 
   <script src="/assets/js/main.js"></script>
 </body>
