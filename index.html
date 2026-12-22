@@ -6,24 +6,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ezra John Gubatanga | Digital Marketing Specialist & Web Developer</title>
-
-  <!-- SEO Meta -->
   <meta name="description"
     content="Digital Marketing Specialist & Web Developer with 8+ years of experience helping businesses grow through social media marketing, Meta ads, content strategy, and conversion-focused websites.">
   <meta name="keywords"
     content="Digital Marketing Specialist Philippines, Social Media Manager Philippines, Marketing Manager Philippines, Meta Ads Specialist Philippines, Web Developer Philippines, Website Designer Philippines">
   <meta name="author" content="Ezra John Gubatanga">
   <link rel="canonical" href="https://ezrajohn.work/">
-
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ezrajohn.work/">
   <meta property="og:title" content="Ezra John Gubatanga | Digital Marketing Specialist & Web Developer">
   <meta property="og:description"
     content="8+ years helping businesses scale. Expert in paid ads, social media management, brand growth, and modern web applications.">
   <meta property="og:image" content="https://ezrajohn.work/assets/images/ezra-john-sharing.jpg">
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://ezrajohn.work/">
   <meta name="twitter:title" content="Ezra John Gubatanga | Digital Marketing Specialist & Web Developer">
@@ -31,26 +25,24 @@
     content="8+ years helping businesses scale. Expert in paid ads, social media management, brand growth, and modern web applications.">
   <meta name="twitter:image" content="https://ezrajohn.work/assets/images/ezra-john-sharing.jpg">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/hero-build.css">
 
-  <!-- Hero "crew build" intro: arm before first paint so the hero doesn't flash.
-       Plays on every visit to the home page; skipped for reduced motion. -->
+  <!-- "Crew build" intro: arm before first paint so the section doesn't flash.
+       Plays on every visit; skipped for reduced motion. -->
   <script>
     (function () {
       try {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var d = document.documentElement;
         d.classList.add('hb-armed');
-        // Safety net: never leave the hero hidden if the build script fails to run.
+        // Safety net: never leave the section hidden if the build script fails to run.
         setTimeout(function () { if (!d.classList.contains('hb-running')) d.classList.remove('hb-armed'); }, 2500);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Structured Data / JSON-LD -->
+  <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,9 +56,10 @@
       "https://www.facebook.com/ezragubatanga"
     ],
     "alumniOf": {
-      "@type": "EducationalOrganization",
-      "name": "Saul Award for Highest Professional Potential"
+      "@type": "CollegeOrUniversity",
+      "name": "Central Philippine University"
     },
+    "award": "The Saul Award",
     "description": "Digital Marketing Specialist & Web Developer helping businesses grow through social media marketing, paid advertising, content strategy, and conversion-focused websites.",
     "knowsAbout": [
       "Digital Marketing",
@@ -81,366 +74,236 @@
   </script>
 </head>
 
-<body>
-
-  <!-- Decorative Grid Background Layer -->
-  <div class="grid-bg"></div>
-
-  <!-- Component Navigation Header -->
+<body class="has-form">
   <div id="header-placeholder"></div>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section" data-build-root>
-
-      <div class="container hero-grid relative">
-        <div class="hero-content reveal">
-          <h1><span class="hb-line" data-build="Headline" data-build-tag="H1">Built Brands.</span><br><span class="hb-line" data-build="Headline" data-build-tag="H1">Scaled Campaigns.</span><br><span class="hb-line" data-build="Headline" data-build-tag="H1">Developed Websites.</span></h1>
-          <p class="hero-subtitle" data-build="Copy" data-build-tag="Text">
-            Digital Marketing Specialist & Web Developer with 8+ years of experience helping businesses grow through
-            social media marketing, paid advertising, content strategy, and conversion-focused websites.
-          </p>
-          <div class="hero-actions">
-            <a href="/portfolio/" class="btn btn-primary btn-shimmer" data-build="CTA" data-build-tag="Button">
-              <span class="btn-text">View My Work</span>
-              <div class="shimmer-effect"></div>
-            </a>
-            <a href="/assets/EzraJohn_Gubatanga-Resume.pdf" download class="btn btn-secondary btn-glass" data-build="CTA" data-build-tag="Button">
-              Save Resume
-            </a>
-          </div>
+    <!-- HERO: each headline line leads to the project that proves it -->
+    <section class="hero" data-build-root>
+      <div class="hero-text" data-build-content>
+        <h1>
+          <a class="claim active" href="#brands" data-href="/case-studies/bettys/" data-image="/assets/images/bettys.webp"
+            data-name="Betty's Ilonggo Table" data-proof="0 to 13K followers, 4.9★ from 2,700+ Google reviews"><span class="hb-line" data-build="Headline" data-build-tag="H1">Built Brands.</span></a>
+          <a class="claim" href="#campaigns" data-href="/case-studies/ezra-philippines/" data-image="/assets/images/ezra_ph.webp"
+            data-name="Ezra Philippines" data-proof="15,000+ orders shipped on a ₱200,000 ad budget"><span class="hb-line" data-build="Headline" data-build-tag="H1">Scaled Campaigns.</span></a>
+          <a class="claim" href="#websites" data-href="/case-studies/eventful/" data-image="/assets/images/eventful.webp"
+            data-name="Eventful Wedding Pages" data-proof="Live RSVPs and guest lists for Filipino couples"><span class="hb-line" data-build="Headline" data-build-tag="H1">Developed Websites.</span></a>
+        </h1>
+        <p class="lead" data-build="Copy" data-build-tag="Text">Digital marketing specialist and web developer in Iloilo City, with 8+ years of helping businesses grow.</p>
+        <div class="btn-row">
+          <a href="/portfolio/" class="btn btn-navy" data-build="CTA" data-build-tag="Button">View My Work</a>
+          <a href="/assets/EzraJohn_Gubatanga-Resume.pdf" download class="btn btn-line" data-build="CTA" data-build-tag="Button">Save Resume</a>
         </div>
-        <div class="hero-image-container">
-          <div class="hero-image-wrapper premium-frame" data-build="Portrait" data-build-tag="Image">
-            <picture>
-              <source type="image/avif"
-                srcset="/assets/images/ezra-hero-480.avif 480w, /assets/images/ezra-hero-720.avif 720w, /assets/images/ezra-hero-876.avif 876w, /assets/images/ezra-hero-1320.avif 1320w, /assets/images/ezra-hero-1752.avif 1752w"
-                sizes="(max-width: 992px) min(90vw, 450px), min(57.5vw, 662px, calc((100vh - 32px) * 0.783))">
-              <img src="/assets/images/ezra-hero-720.webp"
-                srcset="/assets/images/ezra-hero-480.webp 480w, /assets/images/ezra-hero-720.webp 720w, /assets/images/ezra-hero-876.webp 876w, /assets/images/ezra-hero-1320.webp 1320w, /assets/images/ezra-hero-1752.webp 1752w"
-                sizes="(max-width: 992px) min(90vw, 450px), min(57.5vw, 662px, calc((100vh - 32px) * 0.783))"
-                width="876" height="1119"
-                alt="Ezra John Gubatanga - Digital Marketing Specialist & Web Developer"
-                loading="eager" fetchpriority="high">
-            </picture>
-          </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-portrait" data-build="Portrait" data-build-tag="Image">
+          <picture>
+                <source type="image/avif"
+                  srcset="/assets/images/ezra-hero-480.avif 480w, /assets/images/ezra-hero-720.avif 720w, /assets/images/ezra-hero-876.avif 876w, /assets/images/ezra-hero-1320.avif 1320w, /assets/images/ezra-hero-1752.avif 1752w"
+                  sizes="(max-width: 860px) 330px, 560px">
+                <img src="/assets/images/ezra-hero-720.webp"
+                  srcset="/assets/images/ezra-hero-480.webp 480w, /assets/images/ezra-hero-720.webp 720w, /assets/images/ezra-hero-876.webp 876w, /assets/images/ezra-hero-1320.webp 1320w, /assets/images/ezra-hero-1752.webp 1752w"
+                  sizes="(max-width: 860px) 330px, 560px"
+                  width="876" height="1119"
+                  alt="Ezra John Gubatanga - Digital Marketing Specialist & Web Developer"
+                  loading="eager" fetchpriority="high">
+              </picture>
+        </div>
+        <a class="proof" href="/case-studies/bettys/" data-build="Proof" data-build-tag="Card">
+          <img src="/assets/images/bettys.webp" width="92" height="92" alt="">
+          <span><strong>Betty's Ilonggo Table</strong><span class="proof-text">0 to 13K followers, 4.9★ from 2,700+ Google reviews</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BUILT BRANDS -->
+    <section class="section" id="brands">
+      <div class="wrap split brand-row">
+        <img class="photo square" src="/assets/images/bettys.webp" width="492" height="506" alt="The entrance of Betty's Ilonggo Table and Bakehouse" loading="lazy">
+        <div class="stack">
+          <h2 class="title-lg">Built Brands.</h2>
+          <p><strong class="name">Betty's Ilonggo Table &amp; Bakehouse</strong> opened with no page, no followers and no customers. I ran its social media, local Meta ads and launch events, and set up the in-store ask that turned diners into reviewers.</p>
+          <dl class="stats stats-ruled">
+            <div><dt>followers, from zero</dt><dd>13K</dd></div>
+            <div><dt>Google reviews</dt><dd>2,700+</dd></div>
+            <div><dt>average Google rating</dt><dd>4.9★</dd></div>
+          </dl>
+          <p class="muted">Social media strategy, content and copywriting, community management.</p>
+          <a href="/case-studies/bettys/" class="btn btn-navy">Read Betty's story</a>
         </div>
       </div>
     </section>
 
-    <!-- TRUST METRICS -->
-    <section class="metrics-section">
-      <div class="container metrics-grid" style="max-width: 1400px;">
-        <div class="metric-card">
-          <div class="metric-number counter-value" data-target="8+">0</div>
-          <div class="metric-label">Years Experience</div>
+    <!-- SCALED CAMPAIGNS -->
+    <section class="section on-navy" id="campaigns">
+      <div class="wrap split">
+        <div class="stack">
+          <h2 class="title-lg">Scaled Campaigns.</h2>
+          <p><strong>Ezra Philippines</strong> was my own hair care brand. I designed the packaging, wrote the ads and ran them on a total budget of ₱200,000, selling millions of pesos of product nationwide.</p>
+          <p>When iOS privacy changes and new ad policies removed the targeting it relied on, I closed it on purpose. I know what a profitable campaign looks like, and when to stop one.</p>
+          <p class="muted">Meta ads, campaign optimization, lead generation and analytics.</p>
+          <a href="/case-studies/ezra-philippines/" class="btn btn-cream">Read the Ezra Philippines story</a>
         </div>
-        <div class="metric-card">
-          <div class="metric-number counter-value" data-target="18">0</div>
-          <div class="metric-label">Brands Managed</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-number counter-value" data-target="$6,000+">0</div>
-          <div class="metric-label">Ad Spend Managed</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-number counter-value" data-target="4+">0</div>
-          <div class="metric-label">Certifications</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-number counter-value" data-target="1,000+">0</div>
-          <div class="metric-label">Visual Assets</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-number counter-value" data-target="8">0</div>
-          <div class="metric-label">Web Projects</div>
-        </div>
+        <figure class="orders">
+          <div class="orders-top">
+            <div>
+              <div class="display">15,000+</div>
+              <div>orders shipped</div>
+            </div>
+            <img class="photo" src="/assets/images/ezra_ph.webp" width="362" height="225" loading="lazy" alt="Rows of packed Ezra Philippines orders at a courier counter">
+          </div>
+          <svg viewBox="0 0 500 200" width="100%" role="img" aria-label="150 parcels, each standing for 100 orders">
+            <defs>
+              <pattern id="parcel" width="20" height="33.33" patternUnits="userSpaceOnUse">
+                <rect x="1" y="5" width="16" height="22" rx="1.5" fill="#fffeea"></rect>
+                <rect x="7" y="5" width="4" height="8" fill="#c51527"></rect>
+              </pattern>
+            </defs>
+            <rect width="500" height="200" fill="url(#parcel)"></rect>
+          </svg>
+          <figcaption>Each parcel is 100 orders. The whole ad budget was ₱200,000.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- WHAT I DO -->
-    <section class="section growth-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 data-type-scroll="Lia|Type|#181e74|#fff">The Digital Growth Pillars</h2>
-          <p>Successful growth requires a cohesive digital ecosystem—from capturing attention to driving traffic and
-            optimizing web conversions.</p>
+    <!-- DEVELOPED WEBSITES -->
+    <section class="section" id="websites">
+      <div class="wrap split">
+        <div class="stack">
+          <h2 class="title-lg">Developed Websites.</h2>
+          <p><strong class="name">Eventful Wedding Pages</strong> gives Filipino couples a wedding site and a live guest list in place of spreadsheets and group chats. I designed it, built it and run it.</p>
+          <p>Reply to the invitation and watch the couple's dashboard change.</p>
+          <p class="muted">Responsive web apps, landing pages, Supabase and Resend integrations.</p>
+          <a href="/case-studies/eventful/" class="btn btn-navy">Read the Eventful story</a>
         </div>
-        <div class="pillars-grid">
-          <!-- Pillar 1 -->
-          <div class="card pillar-card reveal">
-            <div class="pillar-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+        <div class="rsvp">
+          <div class="rsvp-card">
+            <div class="display">Anna &amp; Marco</div>
+            <div class="rsvp-reply" role="group" aria-label="Will you be there?">
+              <button type="button" class="btn btn-line" data-rsvp="yes" aria-pressed="false">I'll be there</button>
+              <button type="button" class="btn btn-line" data-rsvp="no" aria-pressed="false">I can't make it</button>
             </div>
-            <h3>Marketing</h3>
-            <p>Developing high-impact social media strategies and organic content pipelines that establish brand
-              authority and engage communities.</p>
-            <ul class="pillar-features">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Social Media Strategy
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Content & Copywriting
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Community Management
-              </li>
-            </ul>
-          </div>
-          <!-- Pillar 2 -->
-          <div class="card pillar-card reveal reveal-delay-1">
-            <div class="pillar-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="20" x2="18" y2="10"></line>
-                <line x1="12" y1="20" x2="12" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="14"></line>
-              </svg>
-            </div>
-            <h3>Advertising</h3>
-            <p>Deploying performance marketing campaigns across social networks to capture leads and drive
-              cost-effective commercial acquisition.</p>
-            <ul class="pillar-features">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Meta Ads (Facebook & IG)
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Campaign Optimization
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Lead Generation & Analytics
-              </li>
-            </ul>
-          </div>
-          <!-- Pillar 3 -->
-          <div class="card pillar-card reveal reveal-delay-2">
-            <div class="pillar-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </div>
-            <h3>Development</h3>
-            <p>Building lighting-fast, responsive websites and landing pages using modern frontend stacks designed to
-              maximize conversion rates.</p>
-            <ul class="pillar-features">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Responsive Web Apps
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                High-Converting Landing Pages
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Custom Backend Integrations
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED SUCCESS STORY -->
-    <section class="section"
-      style="background-color: var(--accent-indigo); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 style="color: var(--bg-primary);" data-type-scroll="Bea|Copy|#fffeea|#181e74">Featured Success Story</h2>
-          <p style="color: white;">Case study: Taking an emerging restaurant brand from pre-launch to local authority
-            status.</p>
-        </div>
-        <div class="card success-story-card reveal">
-          <div class="story-image">
-            <img src="/assets/images/bettys.webp" alt="Betty's Ilonggo Table Showcase" loading="lazy">
-          </div>
-          <div class="story-content">
-            <span class="story-label">Organic Growth + Meta Ads</span>
-            <h3>Betty's Ilonggo Table & Bakehouse</h3>
-            <p style="margin-bottom: 16px;">
-              <strong>The Challenge:</strong> Launching a new heritage restaurant brand in a highly saturated culinary
-              space and building a loyal local customer base from the ground up.
-            </p>
-            <p>
-              <strong>The Strategy:</strong> A dual-track strategy combining local food styling, community engagement
-              events, active social content pipelines, and highly hyper-targeted Meta advertising campaigns.
-            </p>
-            <div class="story-stats">
-              <div>
-                <div class="story-stat-number">0 → 13K</div>
-                <div class="story-stat-label">Followers</div>
-              </div>
-              <div>
-                <div class="story-stat-number">2,700+</div>
-                <div class="story-stat-label">Google Reviews</div>
-              </div>
-              <div>
-                <div class="story-stat-number">4.9★</div>
-                <div class="story-stat-label">Google Rating</div>
+            <div class="rsvp-plus">
+              <span>Plus-ones</span>
+              <div class="stepper">
+                <button type="button" class="btn btn-line" data-rsvp="less" aria-label="Fewer plus-ones">−</button>
+                <output data-rsvp="mine">0</output>
+                <button type="button" class="btn btn-line" data-rsvp="more" aria-label="More plus-ones">+</button>
               </div>
             </div>
-            <a href="/case-studies/#bettys" class="btn btn-primary"
-              style="margin: 10px auto 0 auto; width: fit-content; display: flex;">Read Case Study</a>
+          </div>
+          <div class="rsvp-board on-navy">
+            <dl aria-live="polite">
+              <div><dt>Attending</dt><dd data-rsvp="attending">80</dd></div>
+              <div><dt>Declined</dt><dd data-rsvp="declined">20</dd></div>
+              <div><dt>Plus-ones</dt><dd data-rsvp="plus">40</dd></div>
+              <div><dt>Headcount</dt><dd data-rsvp="headcount">120</dd></div>
+            </dl>
+            <p class="muted">Sample wedding, sample numbers.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SELECTED WORK PREVIEW -->
-    <section class="section selected-projects-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 data-type-scroll="Paolo|Layout|#181e74|#fff">Selected Projects</h2>
-          <p>Explore my work by discipline: design, marketing, and development.</p>
-        </div>
-        <div class="portfolio-grid selected-projects-grid">
-          <!-- Category: Graphic Design -->
-          <a href="/portfolio/#graphic-design" class="card portfolio-card reveal">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/visuals.webp" alt="Graphic design work: social media visuals for a bakehouse"
-                class="portfolio-card-img" loading="lazy">
+    <!-- MORE WORK -->
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="ruled">
+          <h2 class="title-md block-title">More work</h2>
+          <div class="split top">
+            <div class="sheets">
+              <img src="/assets/images/tripzone/banner-800.webp" width="800" height="1066" loading="lazy" alt="Tripzone Heart of Holiness pilgrimage banner">
+              <img src="/assets/images/tripzone/page-1-800.webp" width="800" height="1066" loading="lazy" alt="Tripzone brochure, itinerary page">
+              <img src="/assets/images/tripzone/page-2-800.webp" width="800" height="1066" loading="lazy" alt="Tripzone brochure, rates and policies page">
+              <p>Tripzone Travel &amp; Tours: banner and two-page brochure for a 19-day pilgrimage.</p>
             </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">3 Projects</span>
-              <h3>Graphic Design</h3>
-              <p>Brand identities, packaging, print, and social graphics that give thriving and emerging brands a strong
-                visual identity.</p>
-              <span class="portfolio-card-link">
-                View Projects
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
+            <div class="work-list">
+              <div>
+                <h3>Graphic Design</h3>
+                <a href="/portfolio/#graphic-design">Tripzone brochure</a>
+                <a href="/portfolio/#graphic-design">Ezra Philippines identity</a>
+                <a href="/portfolio/#graphic-design">Betty's social assets</a>
+              </div>
+              <div>
+                <h3>Digital Marketing</h3>
+                <a href="/portfolio/#digital-marketing">Betty's social media and restaurant ads</a>
+                <a href="/portfolio/#digital-marketing">Ezra Philippines Facebook ads</a>
+              </div>
+              <div>
+                <h3>Web Development</h3>
+                <a href="/portfolio/#web-development">Eventful Wedding Pages</a>
+              </div>
             </div>
-          </a>
-          <!-- Category: Digital Marketing -->
-          <a href="/portfolio/#digital-marketing" class="card portfolio-card reveal reveal-delay-1">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/ezra_ph.webp" alt="Digital marketing work: Ezra Philippines e-commerce packaging"
-                class="portfolio-card-img" loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">3 Projects</span>
-              <h3>Digital Marketing</h3>
-              <p>Organic social media growth and paid ad campaigns that drive revenue, from restaurant launches to a
-                national e-commerce brand.</p>
-              <span class="portfolio-card-link">
-                View Projects
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </div>
-          </a>
-          <!-- Category: Web Development -->
-          <a href="/portfolio/#web-development" class="card portfolio-card reveal reveal-delay-2">
-            <div class="portfolio-card-wrapper">
-              <img src="/assets/images/eventful.webp" alt="Web development work: Eventful Wedding Pages RSVP dashboard"
-                class="portfolio-card-img" loading="lazy">
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-card-category">1 Project</span>
-              <h3>Web Development</h3>
-              <p>Websites and web apps built from layout to database, including a SaaS wedding website builder with a
-                realtime RSVP dashboard.</p>
-              <span class="portfolio-card-link">
-                View Projects
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </div>
-          </a>
-        </div>
-        <div style="text-align: center; margin-top: 50px;" class="reveal">
-          <a href="/portfolio/" class="btn btn-secondary">View All Work</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CAREER SNAPSHOT -->
-    <section class="section career-section">
-      <div class="container" style="max-width: 800px;">
-        <div class="section-header reveal">
-          <h2 data-type-scroll="Mae|Story|#fffeea|#c51527">Career Snapshot</h2>
-          <p>A brief timeline of my professional roles and ventures.</p>
+    <!-- ROLES -->
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="ruled">
+          <h2 class="title-md">Where I've worked</h2>
+          <ul class="roles">
+            <li><span>2026 to now</span><strong class="name">Founder &amp; Web Developer, Eventful Wedding Pages</strong><span>Wedding sites and RSVP tools for Filipino couples. <a href="https://eventful.page/anna-and-marco" target="_blank" rel="noopener noreferrer">View demo page</a></span></li>
+            <li><span>2023 to 2026</span><strong class="name">Executive Assistant &amp; Digital Media Lead, private F&amp;B portfolio</strong><span>Ran the channels of five food and beverage brands and launched Betty's.</span></li>
+            <li><span>2022 to 2023</span><strong class="name">Marketing &amp; Communications Manager, Sowenscale</strong><span>Led content for seven brands and received The Saul Award for highest professional potential.</span></li>
+            <li><span>2017 to 2022</span><strong class="name">Founder &amp; Digital Marketer, Ezra Philippines</strong><span>Built, advertised and shipped a national e-commerce brand.</span></li>
+          </ul>
+          <a class="more" href="/about/">More about me</a>
         </div>
-        <div class="timeline">
-          <!-- Role 1 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-date">04/2026 - Present</div>
-            <h3 class="timeline-title">Founder & Web Developer</h3>
-            <div class="timeline-company">Eventful Wedding Pages</div>
-            <div class="timeline-body">
-              <p>Launched and operated a high-end productized web design service, developing custom digital wedding
-                invitations and custom landing pages for modern Filipino couples (<a style="text-decoration: underline;"
-                  target="_blank" href="https://eventful.page/anna-and-marco">view demo page</a>).</p>
-            </div>
+      </div>
+    </section>
+
+    <section class="on-red section" id="contact">
+      <div class="wrap split top">
+        <div class="stack">
+          <h2 class="contact-title">Ready When You Are.</h2>
+          <p class="lead">Tell me about the role or the project. I reply within 24 hours.</p>
+          <div class="links-plain">
+            <a href="mailto:ezgubatanga@gmail.com">ezgubatanga@gmail.com</a>
+            <a href="/assets/EzraJohn_Gubatanga-Resume.pdf" download>Download resume (PDF)</a>
           </div>
-          <!-- Role 2 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-date">08/2023 - 03/2026</div>
-            <h3 class="timeline-title">Executive Assistant & Digital Media Lead</h3>
-            <div class="timeline-company">Private Food & Beverage Portfolio</div>
-            <div class="timeline-body">
-              <p>Managed digital channels for multiple restaurants, including the successful launch and
-                scale of Betty's Ilonggo Table & Bakehouse.</p>
+        </div>
+        <div>
+          <form id="contact-form" class="form" action="https://formsubmit.co/ezgubatanga@gmail.com" method="POST">
+            <!-- FormSubmit options, used when JavaScript is off -->
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_subject" value="New Inquiry from EzraJohn.work">
+            <fieldset>
+              <legend>What's this about?</legend>
+              <div class="topics">
+                <label><input type="radio" name="role" value="Full-time Recruitment" checked><span>Full-time role</span></label>
+                <label><input type="radio" name="role" value="Freelance / Project Inquiry"><span>Freelance project</span></label>
+                <label><input type="radio" name="role" value="Consultation"><span>Consultation</span></label>
+                <label><input type="radio" name="role" value="Other Inquiry"><span>Something else</span></label>
+              </div>
+            </fieldset>
+            <div class="form-row">
+              <label class="field">Your name<input type="text" name="name" autocomplete="name" required></label>
+              <label class="field">Email address<input type="email" name="email" autocomplete="email" required></label>
             </div>
-          </div>
-          <!-- Role 3 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-date">06/2022 - 03/2023</div>
-            <h3 class="timeline-title">Marketing & Communications Manager</h3>
-            <div class="timeline-company">Sowenscale</div>
-            <div class="timeline-body">
-              <p>Coordinated marketing strategies for 7 separate brands. Recipient of <b>The Saul Award</b> for highest
-                professional potential.</p>
-            </div>
+            <label class="field">Your message<textarea name="message" rows="5" required></textarea></label>
+            <p id="form-error" class="form-error" role="alert" hidden>Your message didn't send. Please try again, or email me at <a href="mailto:ezgubatanga@gmail.com">ezgubatanga@gmail.com</a>.</p>
+            <button type="submit" class="btn btn-navy">Send Message</button>
+            <p class="form-note">Your details go straight to my inbox and nowhere else.</p>
+          </form>
+          <div id="form-done" class="form-done stack" tabindex="-1" hidden>
+            <h2 class="display">Message sent.</h2>
+            <p>Thank you for reaching out. I'll get back to you within 24 hours.</p>
+            <button type="button" id="form-again" class="btn btn-line">Send Another Message</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Component Footer -->
   <div id="footer-placeholder"></div>
 
-  <!-- Global scripts -->
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/contact-form.js"></script>
   <script src="/assets/js/hero-build.js" defer></script>
-  <script src="/assets/js/type-on-scroll.js" defer></script>
 </body>
 
 </html>
