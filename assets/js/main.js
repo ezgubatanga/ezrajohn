@@ -5,7 +5,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Load Header and Footer components
   loadComponent("header-placeholder", "/components/header.html", initHeader);
-  loadComponent("footer-placeholder", "/components/footer.html", initFooter);
+  // A page can name its own footer with data-component (the contact page does)
+  const footer = document.getElementById("footer-placeholder");
+  loadComponent("footer-placeholder", (footer && footer.dataset.component) || "/components/footer.html", initFooter);
   
   // Initialize general behaviors
   initScrollReveal();

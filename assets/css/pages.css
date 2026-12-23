@@ -598,7 +598,7 @@
 }
 
 .career-section {
-  background-color: #c51527 !important;
+  background-color: #181e74 !important;
 }
 
 .career-section h2 {
@@ -622,7 +622,7 @@
 
 .career-section .btn-secondary:hover {
   background-color: white;
-  color: #c51527;
+  color: #181e74;
 }
 
 .career-section .timeline::after {
@@ -631,7 +631,7 @@
 
 .career-section .timeline-item::after {
   border-color: #fffeea;
-  background-color: #c51527;
+  background-color: #181e74;
 }
 
 .career-section .timeline-item:hover::after {
